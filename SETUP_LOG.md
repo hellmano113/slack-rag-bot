@@ -170,3 +170,46 @@ Bot 首次以新权限启动时自动执行：
 - Web 入口：本地可用，未对外开放
 - GitHub：公开仓库同步更新，Token 与运行状态不入库
 - 知识库：3 条示例，待补充真实 FAQ/文档，可升级向量 RAG
+
+---
+
+## 9. Slack 权限变化控制
+
+### 9.1 工作区角色
+- Owner（所有者）：最高权限，改所有设置、管理工作区
+- Admin（管理员）：管理成员、频道、应用，不能动 Owner
+- Member（成员）：默认可建频道、发消息
+- Guest（访客）：付费版功能，只能进指定频道
+- 工作区设置可控制：谁能建公开/私密频道、谁能邀请成员、谁能改频道名等
+
+### 9.2 频道权限
+- 公开频道：全体成员可见可加入
+- 私密频道：仅受邀成员可见；本项目 `#it-help-escalations`、`#it-help-log`
+  均为私密频道，普通员工看不到转人工记录与问题日志
+- 私密频道不能转公开；公开频道可转私密；成员可被移除
+
+### 9.3 应用（Bot）权限控制
+- Bot 权限由 OAuth Scopes 决定，只能做 scope 允许的操作
+- 工作区可设置应用安装策略：仅 Admin 可安装 / 成员安装需 Admin 审批，
+  防止员工私自安装第三方应用带走数据
+- 已安装应用可在后台随时撤销授权或卸载，Token 立即失效
+- Bot Token（xoxb-）与 App-Level Token（xapp-）可单独轮换/撤销
+
+### 9.4 本项目权限变化记录
+| 阶段 | Scope 数量 | 变化 |
+|---|---|---|
+| 第一版上线 | 5 | app_mentions:read、chat:write、im:history、im:read、im:write |
+| 转人工升级 | 12 | 新增 channels:manage、channels:read、groups:write、groups:read、groups:history、users:read、users:read.email |
+
+事件订阅变化：第一版 app_mention、message.im；升级新增 message.groups。
+每次 scope 变化后必须 Reinstall to Workspace 重新授权才生效；
+本项目两次安装均由 Owner 本人授权，Token 未轮换。
+
+相对敏感的 scope 及用途：
+- `groups:history` 读私密频道消息：仅 Bot 所在频道，识别人工回复必需
+- `channels:manage` / `groups:write` 建频道：自动创建两个私密频道用，
+  频道建好后可收回
+- `users:read.email` 查成员邮箱：按邮箱定位负责人用，可收回
+
+最小权限建议：日常运行只需收发消息、读转人工频道相关 scope；
+建频道、查邮箱等一次性权限用完可移除，移除后需重新安装授权。
