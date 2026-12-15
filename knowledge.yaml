@@ -1,0 +1,13 @@
+# 知识库：每条 = 一个问答。keywords 用于检索匹配，中英文都可。
+- id: return-computer
+  question: "我应该如何归还电脑 / How do I return my computer?"
+  keywords: [归还电脑, 还电脑, 退还电脑, return computer, return laptop, return my, laptop, computer, 电脑归还, 离职归还]
+  answer: "Please contact your local admin."
+- id: vpn
+  question: "VPN 连不上怎么办 / VPN not working"
+  keywords: [vpn, 连不上, 远程访问]
+  answer: "请先重启 VPN 客户端并确认网络正常；仍无法连接时，请联系 local admin 并附上报错截图。"
+- id: password-reset
+  question: "忘记密码怎么办 / Forgot password"
+  keywords: [忘记密码, 重置密码, password reset, forgot password]
+  answer: "请通过公司自助密码重置门户重置；如账号被锁定，请联系 local admin 解锁。"
