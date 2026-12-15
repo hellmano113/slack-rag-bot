@@ -1,4 +1,8 @@
 #!/bin/bash
 cd "$(dirname "$0")"
 set -a; . ./.env; set +a
-exec .venv/bin/python bot.py
+while true; do
+  .venv/bin/python bot.py
+  echo "[run.sh] bot exited, restart in 5s"
+  sleep 5
+done

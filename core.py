@@ -27,3 +27,21 @@ def retrieve(query):
 def answer(query):
     hit = retrieve(query)
     return hit["answer"] if hit else FALLBACK
+
+def answer_with_status(query):
+    """返回 (是否Bot能解决, 答案或None, 命中条目id或None, 分数)"""
+    q = query.lower()
+    best, best_score = None, 0.0
+    for item in KB:
+        score = 0.0
+        for kw in item.get("keywords", []):
+            if kw.lower() in q:
+                score += 2.0 + len(kw) / 10
+        gq, gk = _grams(q), _grams(item["question"] + " ".join(item.get("keywords", [])))
+        if gq and gk:
+            score += len(gq & gk) / max(len(gq), 1)
+        if score > best_score:
+            best, best_score = item, score
+    if best is not None and best_score >= 1.0:
+        return True, best["answer"], best.get("id"), round(best_score, 2)
+    return False, None, None, round(best_score, 2)
